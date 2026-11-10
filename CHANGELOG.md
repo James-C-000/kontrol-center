@@ -60,6 +60,9 @@ Forked from [EliverLara/kde-control-station](https://github.com/EliverLara/kde-c
   the session actions) fill the top row instead of leaving it half empty.
 - The color scheme tile no longer stops the widget from following color scheme changes made elsewhere,
   which left cards tinted for the wrong scheme.
+- A notification's own Dismiss button (calendar reminders, for example) no longer closes the control center.
+- Dismissing notifications in quick succession no longer opens the next notification's app and closes the
+  control center when a click lands on that card as it slides into place.
 
 ### Removed
 - The "Enable transparency" and transparency level settings, which no longer apply to the new card style.

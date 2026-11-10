@@ -15,6 +15,8 @@ Rectangle {
     required property var model
     // Shared clock so relative times stay current without a timer per item
     required property date now
+    // While the list is moving cards, a click may hit a card other than the one aimed at
+    required property bool listSettling
 
     readonly property var notificationModel: root.notificationModel
     readonly property var modelIndex: notificationModel.index(index, 0)
@@ -50,7 +52,7 @@ Rectangle {
     }
 
     TapHandler {
-        enabled: notificationItem.model.hasDefaultAction
+        enabled: notificationItem.model.hasDefaultAction && !notificationItem.listSettling
         onTapped: {
             notificationItem.notificationModel.invokeDefaultAction(notificationItem.modelIndex);
             root.expanded = false;
@@ -187,9 +189,16 @@ Rectangle {
                 PlasmaComponents.Button {
                     required property var modelData
                     text: modelData.label
+                    // An app's own Dismiss button only clears the notification, so there's no app to switch to
+                    readonly property bool dismissesOnly: /dismiss/i.test(modelData.name) || /dismiss/i.test(modelData.label)
                     onClicked: {
+                        if (notificationItem.listSettling) {
+                            return;
+                        }
                         notificationItem.notificationModel.invokeAction(notificationItem.modelIndex, modelData.name);
-                        root.expanded = false;
+                        if (!dismissesOnly) {
+                            root.expanded = false;
+                        }
                     }
                 }
             }

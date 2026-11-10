@@ -23,6 +23,15 @@ PageTemplate {
 
     property date now: new Date()
 
+    // Cards slide into place after one is dismissed, so a quick follow-up click on Dismiss
+    // can land on whichever card is passing under the cursor
+    readonly property bool listSettling: settleTimer.running
+
+    Timer {
+        id: settleTimer
+        interval: Kirigami.Units.longDuration // How long the displaced transition below takes
+    }
+
     // Viewing the list (and leaving it, for anything that arrived meanwhile) clears the unread badge
     onShownChanged: root.markNotificationsSeen()
 
@@ -100,10 +109,12 @@ PageTemplate {
             boundsBehavior: Flickable.StopAtBounds
             // Leave room for the scrollbar so it doesn't cover the cards
             rightMargin: scrollView.PlasmaComponents.ScrollBar.vertical.visible ? scrollView.PlasmaComponents.ScrollBar.vertical.width : 0
+            onCountChanged: settleTimer.restart()
 
             delegate: NotificationComponents.NotificationItem {
                 width: listView.width - listView.rightMargin
                 now: notificationsPage.now
+                listSettling: notificationsPage.listSettling
             }
 
             add: Transition {
