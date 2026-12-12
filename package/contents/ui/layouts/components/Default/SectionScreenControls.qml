@@ -51,6 +51,10 @@ Lib.Card {
             Layout.maximumHeight: parent.height / 2
             Layout.alignment: Qt.AlignTop
         }
+        Components.ClaudeBtn {
+            Layout.maximumHeight: parent.height / 2
+            Layout.alignment: Qt.AlignTop
+        }
         Components.CommandRun{
             visible: root.showCmd1
             title: root.cmdTitle1

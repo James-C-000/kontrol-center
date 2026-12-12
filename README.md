@@ -37,7 +37,7 @@ See [CHANGELOG.md](CHANGELOG.md) for details.
 * Pages for networks, Bluetooth devices, battery and power profiles, brightness, audio devices,
   media playback, notifications and session actions
 * Dark/light color scheme switcher, optionally changing the global theme too
-* Buttons that run custom commands
+* Buttons that run custom commands, take a screenshot, or open Claude Desktop
 
 ## Dependencies
 

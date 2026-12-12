@@ -26,13 +26,15 @@ Lib.Card {
         Components.DndButton{}
         RowLayout {
             id: secondaryRow
-            visible: root.showColorSwitcher || root.showNightLight
+            visible: root.showNightLight || root.showKDEConnect || root.showScreenshot || root.showClaude
+                     || root.showCmd1 || root.showCmd2
             anchors.margins: 1
             spacing: 1
             Components.NightLight{}
             Components.KDEConnect{}
             Components.ScreenshotBtn {
             }
+            Components.ClaudeBtn {}
             Components.CommandRun{
                 visible: root.showCmd1
                 title: root.cmdTitle1

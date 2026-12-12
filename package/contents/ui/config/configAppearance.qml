@@ -32,6 +32,7 @@ KCM.SimpleKCM {
     property alias cfg_showBattery: showBattery.checked
     property alias cfg_showSessionActions: showSessionActions.checked
     property alias cfg_showScreenshot: showScreenshot.checked
+    property alias cfg_showClaude: showClaude.checked
     property alias cfg_showCmd1: showCmd1.checked
     property alias cfg_showCmd2: showCmd2.checked
     property alias cfg_showPercentage: showPercentage.checked
@@ -65,7 +66,7 @@ KCM.SimpleKCM {
     property alias cfg_usePlasmaSliders: usePlasmaSliders.checked
 
     // KDE Connect takes one of the limited toggle slots in the Default and Control Center layouts
-    property int numChecked: (layout.currentIndex == 1 ? showKDEConnect.checked : showColorSwitcher.checked) + (layout.currentIndex == 0 ? showKDEConnect.checked : 0) + showNightLight.checked + showCmd1.checked + showCmd2.checked + showScreenshot.checked
+    property int numChecked: (layout.currentIndex == 1 ? showKDEConnect.checked : showColorSwitcher.checked) + (layout.currentIndex == 0 ? showKDEConnect.checked : 0) + showNightLight.checked + showCmd1.checked + showCmd2.checked + showScreenshot.checked + showClaude.checked
     property int maxNum: layout.currentIndex == 0 && !showBrightness.checked ? 4 :  (layout.currentIndex == 2 || layout.currentIndex == 3 )? 6 : 2 
 
 
@@ -76,6 +77,7 @@ KCM.SimpleKCM {
         showKDEConnect.checked = true;
 
         showScreenshot.checked = false;
+        showClaude.checked = false;
         showCmd1.checked = false;
         showCmd2.checked = false;
 
@@ -343,6 +345,11 @@ KCM.SimpleKCM {
         CheckBox {
             id: showScreenshot
             text: i18n('Screenshot Button')
+            enabled: !checked && numChecked < maxNum || checked
+        }
+        CheckBox {
+            id: showClaude
+            text: i18n('Claude Button')
             enabled: !checked && numChecked < maxNum || checked
         }
         CheckBox {

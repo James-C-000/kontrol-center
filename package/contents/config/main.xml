@@ -88,6 +88,9 @@
         <entry name="showScreenshot" type="bool">
             <default>false</default>
         </entry>
+        <entry name="showClaude" type="bool">
+            <default>false</default>
+        </entry>
         <entry name="showCmd1" type="bool">
             <default>false</default>
         </entry>

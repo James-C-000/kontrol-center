@@ -94,7 +94,7 @@ ColumnLayout {
 
      GridLayout {
         id: header
-        property int extraWidgetsVisible: screenshot.visible + systemActions.visible + cmd1.visible + cmd2.visible
+        property int extraWidgetsVisible: screenshot.visible + claude.visible + systemActions.visible + cmd1.visible + cmd2.visible
         Layout.preferredHeight: battery.visible && extraWidgetsVisible > 2 ? ((root.sectionHeight*1.3) / 3)*2 :  ((root.sectionHeight*1.3) / 3)
         Layout.maximumHeight: Layout.preferredHeight 
 
@@ -120,6 +120,16 @@ ColumnLayout {
             title: ""
             roundedWidget: true
          }
+        Components.ClaudeBtn {
+            id: claude
+            width: height
+            Layout.maximumWidth: width
+            glassEffect: true
+            noMargins: true
+            isLongButton: true
+            title: ""
+            roundedWidget: true
+        }
         Components.SystemActions{
             id: systemActions
             Layout.maximumWidth: width

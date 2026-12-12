@@ -12,6 +12,8 @@ Item
     property alias selected: icon.selected
     property bool fullSizeIcon : false
     property bool customIcon: false
+    // Shrinks icons drawn edge to edge, which look large beside theme icons' built-in padding
+    property real iconScale: 1
     property bool enableQuickAction: false
 
     signal quickActionTriggered
@@ -46,7 +48,7 @@ Item
         Kirigami.Icon {
             id: icon
             anchors.centerIn: parent
-            width: Math.round(parent.width * (fullSizeIcon ? 0.5 : 0.64))
+            width: Math.round(parent.width * (fullSizeIcon ? 0.5 : 0.64) * iconScale)
             height: width
             selected: false
             isMask: customIcon

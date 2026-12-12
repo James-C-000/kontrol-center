@@ -20,6 +20,7 @@ Item {
         "kdeconnect": 2,
         "cmd": 2,
         "screenshot": 2,
+        "claude": 2,
         "media": 4,
         "volume": 4,
         "brightness": 4
@@ -37,6 +38,7 @@ Item {
         "kdeconnect": 1,
         "cmd": 1,
         "screenshot": 1,
+        "claude": 1,
         "media": 2,
         "volume": 2,
         "brightness": 2
@@ -1449,6 +1451,53 @@ Item {
             displayName: "Screenshot",
             colSpan: 1,
             componentUrl: "../components/ScreenshotBtn.qml",
+            props: {
+                flat: false,
+                roundedWidget: false,
+                showTitle: true,
+                isLongButton: false,
+                visible: true
+            },
+
+            actions: [
+
+                {
+                    name: "Long button",
+                    checkable: true,
+                    value: false,
+                    changes: "isLongButton",
+                    valueType: "size"
+                },
+                {
+                    name: "Flat",
+                    checkable: true,
+                    value: false,
+                    changes: "flat",
+                    valueType: "bool"
+                },
+                {
+                    name: "Round widget",
+                    checkable: true,
+                    value: false,
+                    changes: "roundedWidget",
+                    valueType: "bool"
+                },
+                {
+                    name: "Show title",
+                    checkable: true,
+                    value: true,
+                    changes: "showTitle",
+                    valueType: "bool"
+                }
+
+            ]
+        },
+
+        {
+            name: "claude",
+            displayName: "Claude",
+            colSpan: 1,
+            componentUrl: "../components/ClaudeBtn.qml",
             props: {
                 flat: false,
                 roundedWidget: false,

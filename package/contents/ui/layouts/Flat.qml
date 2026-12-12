@@ -18,7 +18,7 @@ ColumnLayout {
     GridLayout {
         id: buttonsColumn
         //anchors.fill: parent
-        property int visibleWidgets: kdeConnect.visible + nightLight.visible + colorSwitcher.visible +  screenshot.visible + cmd1.visible + cmd2.visible
+        property int visibleWidgets: kdeConnect.visible + nightLight.visible + colorSwitcher.visible +  screenshot.visible + claude.visible + cmd1.visible + cmd2.visible
         anchors.margins: 1
         Layout.preferredHeight: visibleWidgets > 5 ? (root.sectionHeight * 1.5) :  root.sectionHeight
         Layout.maximumHeight: root.sectionHeight * 1.5
@@ -75,6 +75,14 @@ ColumnLayout {
         }
         Components.ScreenshotBtn {
             id: screenshot
+            Layout.maximumHeight: parent.height / 2
+            Layout.alignment: Qt.AlignTop
+            flat: true
+            smallLeftMargins: true
+            smallRightMargins: true
+        }
+        Components.ClaudeBtn {
+            id: claude
             Layout.maximumHeight: parent.height / 2
             Layout.alignment: Qt.AlignTop
             flat: true

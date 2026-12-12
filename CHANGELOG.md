@@ -14,6 +14,9 @@ Forked from [EliverLara/kde-control-station](https://github.com/EliverLara/kde-c
 - Unread notification badges on the Notifications tile and the panel icon.
 - VPN tile (WireGuard included): the icon toggles the most recently used VPN, the tile opens the network list.
   Also available in the Custom layout.
+- Claude tile, an optional quick toggle button that opens Claude Desktop (or brings it forward if it's
+  already running). Turn it on with "Claude Button" in the Appearance settings; it takes one of the toggle
+  slots like the Screenshot button. Also available in the Custom layout.
 
 ### Changed
 - Renamed to Kontrol Center, including the default layout's name, with a new widget description. Neither is
